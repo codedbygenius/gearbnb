@@ -1,0 +1,16 @@
+<div style="max-width: 250px;">
+  <h6 class="mb-2"><strong><%= link_to item.title, item_path(item), target: "_blank" %></strong></h6>
+  <p class="mb-1">
+    <span class="badge bg-primary"><%= item.category %></span>
+  </p>
+  <p class="mb-1"><strong>R<%= item.price_per_day %></strong> / day</p>
+  <p class="text-muted small mb-0"><%= item.location %></p>
+  <% if item.reviews.any? %>
+    <p class="mb-0 mt-1">
+      <small>
+        <%= "★" * item.reviews.average(:rating).round %>
+        (<%= item.reviews.count %> reviews)
+      </small>
+    </p>
+  <% end %>
+</div>

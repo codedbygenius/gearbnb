@@ -1,0 +1,47 @@
+:root {
+  --bg-dark: #121417;
+  --card-bg: #1e2126;
+  --accent-green: #70c167;
+  --text-muted: #a0a0a0;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif; /* A clean modern font */
+}
+
+/* Custom Card Styling */
+.gear-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  transition: transform 0.2s ease;
+  overflow: hidden;
+}
+
+.gear-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-green);
+}
+
+/* Modern Search Bar */
+.search-container {
+  background: #2a2d34;
+  border-radius: 50px;
+  padding: 8px 20px;
+  border: 1px solid var(--border-subtle);
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  color: white;
+}
+
+.search-input:focus {
+  background: transparent;
+  color: white;
+  box-shadow: none;
+}

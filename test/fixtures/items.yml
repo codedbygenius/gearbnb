@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  description: MyText
+  price_per_day: 9.99
+  location: MyString
+  category: MyString
+  user: one
+  latitude: 1.5
+  longitude: 1.5
+
+two:
+  title: MyString
+  description: MyText
+  price_per_day: 9.99
+  location: MyString
+  category: MyString
+  user: two
+  latitude: 1.5
+  longitude: 1.5

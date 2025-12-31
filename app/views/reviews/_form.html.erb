@@ -1,0 +1,23 @@
+<%= form_with model: [@item, @review], class: "card p-3" do |f| %>
+  <% if @review.errors.any? %>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        <% @review.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :rating, class: "form-label" %>
+    <%= f.select :rating, (1..5).to_a, {}, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :comment, class: "form-label" %>
+    <%= f.text_area :comment, class: "form-control", rows: 3 %>
+  </div>
+
+  <%= f.submit "Post Review", class: "btn btn-primary" %>
+<% end %>

@@ -1,0 +1,57 @@
+<h1>My Dashboard</h1>
+
+<!-- My Listings -->
+<div class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>My Listings</h2>
+    <%= link_to "Add New Listing", new_item_path, class: "btn-primary" %>
+  </div><% if @my_items.any? %>
+<div class="row">
+<% @my_items.each do |item| %>
+<div class="col-md-4 mb-4">
+<%= render "items/card", item: item %>
+</div>
+<% end %>
+</div>
+<% else %>
+<p class="text-muted">You haven't listed any items yet.</p>
+<% end %>
+</div><!-- My Bookings -->
+<div>
+  <h2 class="mb-3">My Bookings</h2><% if @my_bookings.any? %>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Start Date</th>
+<th>End Date</th>
+<th>Total Price</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<% @my_bookings.each do |booking| %>
+<tr>
+<td><%= link_to booking.item.title, item_path(booking.item) %></td>
+<td><%= booking.start_date.strftime("%d %b %Y") %></td>
+<td><%= booking.end_date.strftime("%d %b %Y") %></td>
+<td>R<%= booking.total_price %></td>
+<td>
+<% if booking.end_date < Date.today %>
+<span class="badge bg-secondary">Completed</span>
+<% elsif booking.start_date <= Date.today %>
+<span class="badge bg-success">Active</span>
+<% else %>
+<span class="badge bg-primary">Upcoming</span>
+<% end %>
+</td>
+</tr>
+<% end %>
+</tbody>
+</table>
+</div>
+<% else %>
+<p class="text-muted">You haven't made any bookings yet.</p>
+<% end %>
+</div>

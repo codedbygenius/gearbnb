@@ -1,0 +1,121 @@
+<div class="row">
+  <div class="col-md-8">
+    <!-- Photos Carousel -->
+    <% if @item.photos.attached? %>
+      <div id="carouselPhotos" class="carousel slide mb-4" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <% @item.photos.each_with_index do |photo, index| %>
+            <div class="carousel-item <%= 'active' if index == 0 %>">
+              <%= image_tag photo, class: "d-block w-100", style: "height: 400px; object-fit: cover; border-radius: 8px;" %>
+            </div>
+          <% end %>
+        </div>
+        <% if @item.photos.count > 1 %>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselPhotos" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselPhotos" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Item Details -->
+    <h1><%= @item.title %></h1>
+    <p class="lead"><%= @item.description %></p>
+
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <p><strong>Category:</strong> <span class="badge bg-primary"><%= @item.category %></span></p>
+        <p><strong>Location:</strong> <%= @item.location %></p>
+        <p><strong>Owner:</strong> <%= @item.user.name %></p>
+      </div>
+    </div>
+
+    <!-- Map for single item -->
+    <% if @item.geocoded? %>
+      <h4>Location</h4>
+      <div id="item-map"
+           style="height: 300px; border-radius: 8px; border: 2px solid #ddd; margin-bottom: 20px;"
+           data-controller="map"
+           data-map-markers-value="<%= [@marker].to_json %>">
+      </div>
+    <% end %>
+
+    <!-- Edit/Delete Buttons (only for owner) -->
+    <% if user_signed_in? && @item.user == current_user %>
+      <div class="mt-4">
+        <%= link_to "Edit", edit_item_path(@item), class: "btn btn-warning" %>
+        <%= link_to "Delete", item_path(@item), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>
+      </div>
+    <% end %>
+
+    <!-- Reviews Section -->
+    <div class="mt-5">
+      <h3>Reviews (<%= @item.reviews.count %>)</h3>
+
+      <% if @item.reviews.any? %>
+        <!-- Average Rating -->
+        <% avg_rating = @item.reviews.average(:rating).to_f.round(1) %>
+        <div class="mb-4">
+          <h4>
+            <span class="badge bg-warning text-dark">
+              <%= "★" * avg_rating.floor %><%= "☆" * (5 - avg_rating.floor) %>
+              <%= avg_rating %> / 5
+            </span>
+          </h4>
+        </div>
+
+        <!-- Individual Reviews -->
+        <% @item.reviews.order(created_at: :desc).each do |review| %>
+          <div class="card mb-3">
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <h5 class="card-title"><%= review.user.name %></h5>
+                <span class="badge bg-warning text-dark">
+                  <%= "★" * review.rating %><%= "☆" * (5 - review.rating) %>
+                </span>
+              </div>
+              <p class="card-text"><%= review.comment %></p>
+              <small class="text-muted"><%= review.created_at.strftime("%d %b %Y") %></small>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="text-muted">No reviews yet. Be the first to review!</p>
+      <% end %>
+
+      <!-- Add Review Form (only if user has completed booking) -->
+      <% if user_signed_in? %>
+        <% has_completed_booking = @item.bookings.where(user: current_user).where("end_date < ?", Date.today).exists? %>
+        <% has_reviewed = @item.reviews.where(user: current_user).exists? %>
+
+        <% if has_completed_booking && !has_reviewed %>
+          <h4 class="mt-4">Leave a Review</h4>
+          <%= render "reviews/form", item: @item, review: @review %>
+        <% elsif has_reviewed %>
+          <p class="text-muted mt-3">You've already reviewed this item.</p>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Booking Card -->
+  <div class="col-md-4">
+    <div class="card sticky-top" style="top: 20px;">
+      <div class="card-body">
+        <h3 class="card-title">R<%= @item.price_per_day %> <small class="text-muted">/ day</small></h3>
+
+        <% if user_signed_in? && @item.user != current_user %>
+          <%= render "bookings/form", item: @item, booking: @booking %>
+        <% elsif user_signed_in? %>
+          <p class="text-muted">This is your listing.</p>
+          <%= link_to "Edit Listing", edit_item_path(@item), class: "btn btn-warning w-100" %>
+        <% else %>
+          <p class="text-muted">Please <%= link_to "login", new_user_session_path %> to book.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

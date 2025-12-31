@@ -1,0 +1,25 @@
+<div class="card h-100">
+  <%= link_to item_path(item), class: "text-decoration-none text-dark" do %>
+    <% if item.photos.attached? %>
+      <%= image_tag item.photos.first, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
+    <% else %>
+      <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+        <span class="text-white">No image</span>
+      </div>
+    <% end %>
+
+    <div class="card-body">
+      <h5 class="card-title"><%= item.title %></h5>
+      <p class="card-text text-muted"><%= truncate(item.description, length: 80) %></p>
+      <p class="card-text">
+        <span class="badge bg-primary"><%= item.category %></span>
+      </p>
+      <p class="card-text">
+        <strong>R<%= item.price_per_day %></strong> / day
+      </p>
+      <p class="card-text text-muted">
+        <small><i class="bi bi-geo-alt"></i> <%= item.location %></small>
+      </p>
+    </div>
+  <% end %>
+</div>

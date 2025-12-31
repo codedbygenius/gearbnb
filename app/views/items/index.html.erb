@@ -1,0 +1,65 @@
+<div class="row">
+  <div class="col-md-8">
+    <h1>Browse Gear</h1>
+
+    <!-- Search & Filter Form -->
+    <%= form_with url: items_path, method: :get, class: "card p-3 mb-4" do |f| %>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <%= f.text_field :query, class: "form-control", placeholder: "Search...", value: params[:query] %>
+        </div>
+
+        <div class="col-md-3">
+          <%= f.select :category,
+              options_for_select(['Camera', 'Drone', 'Audio', 'Lighting', 'Other'], params[:category]),
+              { include_blank: "All Categories" },
+              class: "form-select" %>
+        </div>
+
+        <div class="col-md-2">
+          <%= f.number_field :min_price, class: "form-control", placeholder: "Min R", value: params[:min_price] %>
+        </div>
+
+        <div class="col-md-2">
+          <%= f.number_field :max_price, class: "form-control", placeholder: "Max R", value: params[:max_price] %>
+        </div>
+
+        <div class="col-md-1">
+          <%= f.submit "Filter", class: "btn btn-primary w-100" %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Items Grid -->
+    <div class="row">
+      <% @items.each do |item| %>
+        <div class="col-md-6 mb-4">
+          <%= render "card", item: item %>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @items.empty? %>
+      <div class="alert alert-info">
+        No items found. Try adjusting your search criteria.
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Map with Leaflet -->
+  <div class="col-md-4">
+    <div class="sticky-top" style="top: 20px;">
+      <% if @markers.any? %>
+        <div id="map"
+             style="height: 600px; border-radius: 8px; border: 2px solid #ddd;"
+             data-controller="map"
+             data-map-markers-value="<%= @markers.to_json %>">
+        </div>
+      <% else %>
+        <div class="alert alert-warning">
+          <p class="mb-0">No items with locations to display on map.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
